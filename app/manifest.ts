@@ -4,20 +4,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Quark',
     short_name: 'Quark',
-    description: 'A video call with one shared browser that everyone can drive',
-    start_url: '/',
+    description: 'Talk face to face and drive one shared browser together.',
+    start_url: '/quark',
     display: 'standalone',
-    background_color: '#0A0E1A',
-    theme_color: '#0A0E1A',
-    icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      {
-        src: '/icons/icon-maskable-512.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
-    ],
+    background_color: '#ffffff',
+    theme_color: '#ffffff',
+    icons: [{ src: '/quark/quark.svg', sizes: 'any', type: 'image/svg+xml' }],
   };
 }

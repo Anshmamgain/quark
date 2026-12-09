@@ -1,6 +1,13 @@
 {
-  "name": "livekit-meet",
-  "version": "0.2.0",
+  "name": "quark",
+  "version": "1.0.0",
+  "description": "Talk face to face and drive one shared browser together. Self-hosted video calls with a shared Chrome in the middle.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anshmamgain/quark"
+  },
+  "homepage": "https://anshmamgain.com/quark",
   "private": true,
   "scripts": {
     "dev": "next dev",
