@@ -1,0 +1,94 @@
+# Joyride
+
+**Stop saying "can you see my screen?"**
+
+Every client call hits the same wall. You share your screen, and the client watches. They point at something, and you hunt for it. They want to try it themselves, so you hand over remote control in an app they never installed. Or you paste a link and hope you both see the same thing.
+
+Joyride is a video call with **one shared browser in the middle**. You and your client both drive it. Click to take the wheel. No installs, no sign-up, just a link.
+
+- **One link.** Send `https://your-host/rooms/<id>`. The client types a name and joins. No account, no download.
+- **Video, audio and chat.** Faces and chat sit on the right.
+- **A real shared Chrome.** It runs on your server and streams to everyone over WebRTC. Anyone can click to drive. A badge shows who is driving, and everyone sees each other's named cursors.
+- **Nothing on your laptop.** The browser runs on your box, not on your machine. Your own tabs, cookies and passwords stay out of the call.
+- **Open source and self-hosted.** One box runs everything. No per-seat fees.
+
+```
+┌──────────────────────────────────────────────┬──────────────┐
+│  Joyride                    ● Client is driving │ Copy invite  │
+├──────────────────────────────────────────────┼──────────────┤
+│                                              │  [ you ]     │
+│         shared Chromium (everyone drives)    │  [ client ]  │
+│                                              │──────────────│
+│                                              │  chat        │
+│                                              │──────────────│
+│                                              │  mic cam end │
+└──────────────────────────────────────────────┴──────────────┘
+```
+
+## Built for
+
+- **Sales demos.** Open the prospect's real site or tool and let them click.
+- **Building live with a client.** Open a preview together and fix things while they point.
+- **Onboarding.** Set up a client's tools with them watching, in a browser you throw away after the call.
+
+## How it works
+
+One box. Four containers. [docker-compose.yml](deploy/docker-compose.yml)
+
+| Part | What it does | Project |
+|---|---|---|
+| `caddy` | Automatic HTTPS. Routes `/rtc` to LiveKit, `/neko` to the browser, the rest to the app. | [Caddy](https://caddyserver.com) |
+| `livekit` | Video, audio and chat (WebRTC SFU). | [LiveKit](https://github.com/livekit/livekit), Apache-2.0 |
+| `neko` | The shared Chromium, streamed over WebRTC, with click-to-take control. | [Neko](https://github.com/m1k1o/neko), Apache-2.0 |
+| `app` | This Next.js app: the room, the pre-join screen, the driver badge. | Forked from [LiveKit Meet](https://github.com/livekit-examples/meet), Apache-2.0 |
+
+The browser sits on the **same origin** as the app, under `/neko`. The app asks Neko who is driving on the server side (`/api/driver`), so the admin password never reaches a browser.
+
+## Run it
+
+You need one Linux box with Docker and a public IP. A 4 vCPU / 8 GB machine (for example AWS c7i.xlarge, about $0.18 an hour) runs a call easily. In testing, Neko used under half of 1 core with 2 viewers.
+
+1. Open these ports: `80/tcp`, `443/tcp`, `7881/tcp`, `7882/udp` (LiveKit), and `52000/tcp+udp` (Neko).
+2. Point a hostname at the box. No domain? Use `joyride-1-2-3-4.sslip.io` for IP `1.2.3.4`.
+3. Copy the repo to the box, then:
+
+```bash
+cd deploy
+cp .env.example .env
+```
+
+4. Fill in `.env`: the hostname, the public IP, and long random secrets (`openssl rand -hex 32`).
+5. Start everything:
+
+```bash
+./up.sh
+```
+
+6. Open `https://<your-host>`, click **Start a Joyride**, and send the invite link.
+
+**Wipe the browser after a call** (cookies, history, logins):
+
+```bash
+docker compose up -d --force-recreate neko
+```
+
+## Security
+
+The shared browser is a real Chrome that every person on the call can drive. Treat it that way.
+
+- **Never log your own accounts into it.** Use demo accounts, or let the client log into theirs, then wipe it after the call.
+- **Anyone with the room link can join and drive.** Room IDs are random. Share links only with the people on the call.
+- **The box holds nothing else.** No cloud keys, no IAM role. On AWS, require IMDSv2 with hop limit 1, so the browser cannot reach the metadata endpoint.
+- **Chromium is locked down** ([chromium-policies.json](deploy/chromium-policies.json)): no DevTools, no password manager, no downloads, no extensions, and `file://`, internal `chrome://` pages, localhost and the cloud metadata IP are blocked.
+- **Secrets live in `deploy/.env`.** It is git-ignored. Never commit it.
+
+## Roadmap
+
+- **Claude drives the browser.** Type `/claude open their pricing page and draft a FAQ` in chat. Claude acts in the same browser over CDP while everyone watches.
+- One fresh browser per room, created on join and destroyed on leave.
+- A lobby where the host admits guests.
+- One-click call recording.
+
+## License
+
+Apache-2.0. Joyride is built on LiveKit Meet (Apache-2.0, © LiveKit, Inc.) and runs Neko (Apache-2.0) and LiveKit server (Apache-2.0).

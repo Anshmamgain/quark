@@ -1,0 +1,234 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background-color: #111;
+}
+
+html,
+body {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  max-width: 500px;
+  padding-inline: 2rem;
+}
+
+.header > img {
+  display: block;
+  margin: auto;
+  max-width: 100%;
+}
+
+.header > h2 {
+  font-family: 'TWK Everett', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 144%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+footer {
+  width: 100%;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: var(--lk-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+footer a,
+h2 a {
+  color: #ff6352;
+  text-decoration-color: #a33529;
+  text-underline-offset: 0.125em;
+}
+
+footer a:hover,
+h2 a {
+  text-decoration-color: #ff6352;
+}
+
+h2 a {
+  text-decoration: none;
+}
+
+/* ---------- Joyride ---------- */
+:root {
+  --jr-accent: #ffb020;
+  --jr-bg: #0c0d10;
+  --jr-panel: #15171c;
+  --jr-line: rgba(255, 255, 255, 0.08);
+}
+.jr-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.jr-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--jr-accent);
+  box-shadow: 0 0 12px var(--jr-accent);
+}
+/* room */
+.jr-shell {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: 52px 1fr;
+  background: var(--jr-bg);
+}
+.jr-top {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--jr-line);
+}
+.jr-driver {
+  margin-left: auto;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--jr-line);
+}
+.jr-driver-you {
+  color: #111;
+  background: var(--jr-accent);
+  border-color: var(--jr-accent);
+}
+.jr-invite {
+  padding: 0.4rem 0.9rem;
+}
+.jr-browser {
+  min-width: 0;
+  min-height: 0;
+  padding: 0.75rem;
+}
+.jr-browser iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--jr-line);
+  border-radius: 10px;
+  background: #000;
+}
+.jr-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--jr-line);
+  background: var(--jr-panel);
+}
+.jr-faces {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  max-height: 46%;
+  overflow-y: auto;
+}
+.jr-faces .lk-participant-tile {
+  aspect-ratio: 16 / 9;
+}
+.jr-chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  border-top: 1px solid var(--jr-line);
+}
+.jr-chat .lk-chat {
+  width: 100%;
+  max-width: none;
+  background: transparent;
+}
+.jr-side .lk-control-bar {
+  border-top: 1px solid var(--jr-line);
+  padding: 0.5rem;
+}
+/* home */
+.jr-home {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(255, 176, 32, 0.12), transparent), var(--jr-bg);
+}
+.jr-home-card {
+  max-width: 560px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.jr-brand-big {
+  font-size: 1.25rem;
+}
+.jr-home h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.jr-home p {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+.jr-cta {
+  align-self: flex-start;
+  background: var(--jr-accent) !important;
+  color: #111 !important;
+  font-weight: 700;
+  padding: 0.8rem 1.4rem;
+}
+.jr-join {
+  display: flex;
+  gap: 0.5rem;
+}
+.jr-join input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--jr-line);
+  background: var(--jr-panel);
+  color: inherit;
+}
+.jr-foot {
+  position: fixed;
+  bottom: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.85rem;
+}
+@media (max-width: 900px) {
+  .jr-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: 52px 1fr 320px;
+  }
+  .jr-side {
+    border-left: 0;
+    border-top: 1px solid var(--jr-line);
+  }
+  .jr-driver {
+    display: none;
+  }
+}

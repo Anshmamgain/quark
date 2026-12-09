@@ -1,0 +1,66 @@
+# Joyride: one box runs everything.
+#   caddy   -> TLS for $JOYRIDE_HOST, routes /rtc to LiveKit, /neko to the shared browser, the rest to the app
+#   livekit -> video, audio and chat (self-hosted, open source)
+#   neko    -> the shared Chromium, streamed over WebRTC
+#   app     -> the Joyride web app (Next.js)
+services:
+  caddy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - JOYRIDE_HOST=${JOYRIDE_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  livekit:
+    image: livekit/livekit-server:latest
+    network_mode: host
+    restart: unless-stopped
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+
+  neko:
+    image: ghcr.io/m1k1o/neko/chromium:latest
+    restart: unless-stopped
+    shm_size: 2gb
+    volumes:
+      - ./neko.yaml:/etc/neko/neko.yaml:ro
+      - ./chromium-policies.json:/etc/chromium/policies/managed/policies.json:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "52000:52000/udp"
+      - "52000:52000/tcp"
+    environment:
+      NEKO_SERVER_PATH_PREFIX: /neko
+      NEKO_SERVER_PROXY: "true"
+      NEKO_DESKTOP_SCREEN: ${NEKO_SCREEN:-1600x900@30}
+      NEKO_MEMBER_PROVIDER: multiuser
+      NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${NEKO_USER_PASSWORD}
+      NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${NEKO_ADMIN_PASSWORD}
+      NEKO_SESSION_IMPLICIT_HOSTING: "true"
+      NEKO_SESSION_INACTIVE_CURSORS: "true"
+      NEKO_SESSION_MERCIFUL_RECONNECT: "true"
+      NEKO_WEBRTC_UDPMUX: "52000"
+      NEKO_WEBRTC_TCPMUX: "52000"
+      NEKO_WEBRTC_NAT1TO1: ${PUBLIC_IP}
+      NEKO_WEBRTC_ICELITE: "true"
+
+  app:
+    build: ..
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      LIVEKIT_URL: wss://${JOYRIDE_HOST}
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      NEKO_USER_PASSWORD: ${NEKO_USER_PASSWORD}
+      NEKO_ADMIN_PASSWORD: ${NEKO_ADMIN_PASSWORD}
+
+volumes:
+  caddy_data:
+  caddy_config:

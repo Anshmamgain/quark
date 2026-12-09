@@ -1,0 +1,9 @@
+Joyride
+Copyright 2026 Ansh Mamgain
+
+This product includes software from LiveKit Meet (https://github.com/livekit-examples/meet),
+Copyright LiveKit, Inc., licensed under the Apache License 2.0. Files under app/ and lib/
+were modified: the room layout, the shared-browser pane, the driver API and the landing page.
+
+The deploy/ stack runs, unmodified, these Apache-2.0 projects as Docker images:
+LiveKit server (https://github.com/livekit/livekit) and Neko (https://github.com/m1k1o/neko).

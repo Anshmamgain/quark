@@ -1,0 +1,25 @@
+# Neko profiles for Joyride: everyone may drive, and everyone sees the other cursors.
+# Passwords come from the environment (deploy/.env), never from this file.
+member:
+  provider: multiuser
+  multiuser:
+    admin_profile:
+      is_admin: true
+      can_login: true
+      can_connect: true
+      can_watch: true
+      can_host: true
+      can_share_media: true
+      can_access_clipboard: true
+      sends_inactive_cursor: true
+      can_see_inactive_cursors: true
+    user_profile:
+      is_admin: false
+      can_login: true
+      can_connect: true
+      can_watch: true
+      can_host: true
+      can_share_media: true
+      can_access_clipboard: true
+      sends_inactive_cursor: true
+      can_see_inactive_cursors: true
