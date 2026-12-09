@@ -3,6 +3,13 @@ rtc:
   tcp_port: 7881
   udp_port: 7882
   use_external_ip: true
+  # TURN/TLS on 443 (coturn behind nginx) for networks that block UDP and high ports
+  turn_servers:
+    - host: __TURN_HOST__
+      port: 443
+      protocol: tls
+      username: quark
+      credential: __TURN_PASSWORD__
 keys:
   __LIVEKIT_API_KEY__: __LIVEKIT_API_SECRET__
 room:

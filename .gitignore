@@ -41,3 +41,4 @@ yarn-error.log*
 deploy/.env
 deploy/livekit.yaml
 .env
+deploy/turnserver.conf

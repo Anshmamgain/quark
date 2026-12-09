@@ -4,6 +4,14 @@
 #   neko    -> the shared Chromium, streamed over WebRTC
 #   app     -> the Quark web app (Next.js)
 services:
+  # :443 front door: routes TLS by name (turn.* -> coturn, the rest -> Caddy on :8443)
+  edge:
+    image: nginx:1.27-alpine
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+
   caddy:
     image: caddy:2
     network_mode: host
@@ -11,6 +19,7 @@ services:
     environment:
       - QUARK_HOST=${QUARK_HOST}
       - QUARK_ALIAS=${QUARK_ALIAS}
+      - TURN_HOST=${TURN_HOST}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -23,6 +32,17 @@ services:
     command: --config /etc/livekit.yaml
     volumes:
       - ./livekit.yaml:/etc/livekit.yaml:ro
+
+  # TURN relay for LiveKit and Neko (TLS via the edge on :443)
+  coturn:
+    image: coturn/coturn:4.6
+    network_mode: host
+    restart: unless-stopped
+    user: "0:0"
+    command: -c /etc/coturn/turnserver.conf
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+      - caddy_data:/caddy:ro
 
   neko:
     image: ghcr.io/m1k1o/neko/chromium:latest
@@ -49,6 +69,7 @@ services:
       NEKO_WEBRTC_TCPMUX: "52000"
       NEKO_WEBRTC_NAT1TO1: ${PUBLIC_IP}
       NEKO_WEBRTC_ICELITE: "true"
+      NEKO_WEBRTC_ICESERVERS_FRONTEND: '[{"urls":["stun:stun.l.google.com:19302"]},{"urls":["turns:${TURN_HOST}:443?transport=tcp"],"username":"quark","credential":"${TURN_PASSWORD}"}]'
 
   app:
     build: ..

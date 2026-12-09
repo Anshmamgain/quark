@@ -1,3 +1,16 @@
+{
+	# nginx owns :443 and passes TLS through by name; Caddy serves HTTPS on :8443 behind it
+	https_port 8443
+	auto_https disable_redirects
+	servers {
+		protocols h1 h2
+	}
+}
+
+http://{$QUARK_HOST}, http://{$QUARK_ALIAS} {
+	redir https://{host}{uri} 308
+}
+
 {$QUARK_HOST}, {$QUARK_ALIAS} {
 	encode gzip
 	handle /rtc* {
@@ -17,4 +30,9 @@
 	handle {
 		redir * /quark 302
 	}
+}
+
+# Caddy only holds the certificate for the TURN name; coturn reads it from Caddy's data volume
+{$TURN_HOST} {
+	respond "Quark relay" 404
 }

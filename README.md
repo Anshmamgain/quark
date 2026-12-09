@@ -41,6 +41,8 @@ One box. Four containers. [docker-compose.yml](deploy/docker-compose.yml)
 | `caddy` | Automatic HTTPS. Routes `/rtc` to LiveKit, `/neko` to the browser, `/quark` to the app. | [Caddy](https://caddyserver.com) |
 | `livekit` | Video, audio and chat (WebRTC SFU). | [LiveKit](https://github.com/livekit/livekit), Apache-2.0 |
 | `neko` | The shared Chromium, streamed over WebRTC, with click-to-take control. | [Neko](https://github.com/m1k1o/neko), Apache-2.0 |
+| `edge` | nginx on `:443`. Reads the TLS name without decrypting: `turn.*` goes to coturn, everything else to Caddy. | [nginx](https://nginx.org) |
+| `coturn` | TURN/TLS relay on `:443`, so calls still work on networks that block UDP and high ports. LiveKit and Neko both hand it to clients. | [coturn](https://github.com/coturn/coturn) |
 | `app` | This Next.js app (served under `/quark`): the room, the lobby, drive and let-go, chat and people. | Forked from [LiveKit Meet](https://github.com/livekit-examples/meet), Apache-2.0 |
 
 The app asks Neko who is driving, and hands over the wheel, on the server side (`/quark/api/driver`, `/quark/api/control`), so the Neko admin password never reaches a browser.
@@ -51,8 +53,8 @@ The app asks Neko who is driving, and hands over the wheel, on the server side (
 
 You need one Linux box with Docker and a public IP. A 4 vCPU / 8 GB machine (for example AWS c7i.xlarge, about $0.18 an hour) runs a call easily. In testing, Neko used under half of 1 core with 2 viewers.
 
-1. Open these ports: `80/tcp`, `443/tcp`, `7881/tcp`, `7882/udp` (LiveKit), and `52000/tcp+udp` (Neko).
-2. Point a hostname at the box (an A record). No domain? Use `quark-1-2-3-4.sslip.io` for IP `1.2.3.4`. Use a fixed IP (on AWS, an Elastic IP), or a restart breaks the URL.
+1. Open these ports: `80/tcp`, `443/tcp`, `7881/tcp`, `7882/udp` (LiveKit), and `52000/tcp+udp` (Neko). Also allow all traffic from the box's own public IP (the TURN relay reaches LiveKit and Neko through it).
+2. Point two hostnames at the box (A records): one for the app (e.g. `quark.example.com`) and one for the TURN relay (e.g. `turn.example.com`). No domain? Use `quark-1-2-3-4.sslip.io` for IP `1.2.3.4`. Use a fixed IP (on AWS, an Elastic IP), or a restart breaks the URL.
 3. Copy the repo to the box, then:
 
 ```bash
