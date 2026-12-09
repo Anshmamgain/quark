@@ -10,6 +10,8 @@
 		reverse_proxy 127.0.0.1:8080
 	}
 	handle /quark* {
+		# serve /quark/ directly (no redirect), so proxies in front (Vercel) get a 200
+		rewrite /quark/ /quark
 		reverse_proxy 127.0.0.1:3000
 	}
 	handle {
