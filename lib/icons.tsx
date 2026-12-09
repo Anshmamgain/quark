@@ -74,3 +74,33 @@ export const SendIcon = ({ size }: P) => (
     <path d="M4 12 20 4l-6 16-2.5-6.5Z" />
   </svg>
 );
+export const BrowserIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <rect x="3" y="4.5" width="18" height="15" rx="3" />
+    <path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" />
+  </svg>
+);
+export const BrowserOffIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M7.5 4.5H18a3 3 0 0 1 3 3v9.5M19.4 19.4a3 3 0 0 1-1.4.1H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 1.6-2.7M3 9h6M15 9h6M3 3l18 18" />
+  </svg>
+);
+export const LayoutIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <rect x="3" y="4" width="12" height="16" rx="2.5" />
+    <rect x="17.5" y="4" width="3.5" height="7" rx="1.5" />
+    <rect x="17.5" y="13" width="3.5" height="7" rx="1.5" />
+  </svg>
+);
+export const PinIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <path d="M9 4h6l-1 5 3 3v2H7v-2l3-3-1-5ZM12 14v6" />
+  </svg>
+);
+export const MoreIcon = ({ size }: P) => (
+  <svg {...base(size)}>
+    <circle cx="5" cy="12" r="1.2" />
+    <circle cx="12" cy="12" r="1.2" />
+    <circle cx="19" cy="12" r="1.2" />
+  </svg>
+);

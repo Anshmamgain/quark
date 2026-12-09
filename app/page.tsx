@@ -20,7 +20,6 @@ export default function Page() {
 
   return (
     <main className="q-home">
-      <div className="q-field" aria-hidden="true" />
       <div className="q-home-inner">
         <div className="q-home-mark">
           <QuarkLogo size={72} />
