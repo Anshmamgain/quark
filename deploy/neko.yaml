@@ -23,3 +23,25 @@ member:
       can_access_clipboard: true
       sends_inactive_cursor: true
       can_see_inactive_cursors: true
+
+# Low-latency video (9 Dec): H.264 is decoded in hardware on Macs and in Safari, and
+# x264 ultrafast + zerolatency adds the least encode delay. 720p keeps bitrate and jitter low.
+capture:
+  video:
+    codec: h264
+    ids: [ main ]
+    pipelines:
+      main:
+        width: width
+        height: height
+        fps: 30
+        gst_prefix: "! video/x-raw,format=I420"
+        gst_encoder: "x264enc"
+        gst_params:
+          threads: 4
+          bitrate: 3000
+          key-int-max: 60
+          byte-stream: true
+          tune: zerolatency
+          speed-preset: ultrafast
+        gst_suffix: "! video/x-h264,stream-format=byte-stream,profile=constrained-baseline"
