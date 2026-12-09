@@ -3,11 +3,34 @@ import '@livekit/components-styles';
 import type { Metadata, Viewport } from 'next';
 import { Toaster } from 'react-hot-toast';
 
+const TITLE = 'Quark: talk and drive one browser together';
+const DESCRIPTION = 'Video calls with a shared browser you both drive. No sign-up, no install.';
+const OG_IMAGE = {
+  url: '/quark/og.png',
+  width: 1280,
+  height: 640,
+  alt: 'Quark: a video call with a shared browser in the middle that both people can drive',
+};
+
 export const metadata: Metadata = {
-  title: { default: 'Quark: talk and drive one browser together', template: '%s' },
-  description:
-    'A video call with one shared browser in the middle. Both of you drive it. Send a link, no sign-up.',
+  metadataBase: new URL('https://anshmamgain.com'),
+  title: { default: TITLE, template: '%s' },
+  description: DESCRIPTION,
   icons: { icon: { rel: 'icon', url: '/quark/quark.svg', type: 'image/svg+xml' } },
+  openGraph: {
+    type: 'website',
+    url: 'https://anshmamgain.com/quark',
+    siteName: 'Quark',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 export const viewport: Viewport = {

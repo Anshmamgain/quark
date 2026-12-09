@@ -25,6 +25,13 @@ http://{$QUARK_HOST}, http://{$QUARK_ALIAS} {
 	handle /quark* {
 		# serve /quark/ directly (no redirect), so proxies in front (Vercel) get a 200
 		rewrite /quark/ /quark
+		# Next marks prerendered pages s-maxage=1y; a CDN in front (Vercel) would then serve old
+		# HTML that points at script files a rebuild removed. Pages: 30 s. Hashed assets keep theirs.
+		@pages not path /quark/_next/static/*
+		header @pages {
+			Cache-Control "public, max-age=0, s-maxage=30, stale-while-revalidate=60"
+			defer
+		}
 		reverse_proxy 127.0.0.1:3000
 	}
 	handle {

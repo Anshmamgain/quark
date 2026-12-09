@@ -1,11 +1,4 @@
-<p align="center">
-  <img src="docs/quark-logo.svg" width="88" alt="Quark logo: three colour charges in one orbit">
-</p>
-
-<h1 align="center">Quark</h1>
-
-<p align="center"><b>Talk face to face and drive one shared browser together.</b><br>
-A video call with a real Chrome in the middle. Anyone on the call can take the wheel.</p>
+<p align="center"><img src="public/og.png" alt="Quark: video calls with a shared browser you both drive. A real Quark room floats in a glass window: a shared Chrome showing Wikipedia's Quark page, two people beside it, and the control bar below."></p>
 
 <p align="center">
   <a href="https://anshmamgain.com/quark"><b>Live demo</b></a> ·
@@ -13,7 +6,7 @@ A video call with a real Chrome in the middle. Anyone on the call can take the w
   <a href="#how-it-works">How it works</a>
 </p>
 
-<p align="center"><img src="docs/room.jpg" alt="A Quark call: a shared Chrome showing Wikipedia's Quark page on the left, two people on the right, a glass control bar at the bottom"></p>
+<p align="center"><img src="docs/room.jpg" width="720" alt="A Quark call: a shared Chrome showing Wikipedia's Quark page on the left, two people on the right, a glass control bar at the bottom"></p>
 
 ---
 
