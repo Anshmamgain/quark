@@ -144,6 +144,7 @@ function Call(props: { details: ConnectionDetails; choices: LocalUserChoices; co
         e.name === 'NotAllowedError'
           ? 'Your browser blocked the camera or mic. Allow it in the address bar.'
           : `Something went wrong: ${e.message}`,
+        { id: e.name === 'NotAllowedError' ? 'media-blocked' : 'call-error' },
       );
     room.on(RoomEvent.MediaDevicesError, onErr);
     room

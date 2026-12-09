@@ -541,7 +541,7 @@ function MediaToggle({ source }: { source: Track.Source.Microphone | Track.Sourc
   const { toggle, enabled, pending } = useTrackToggle({
     source,
     onDeviceError: () =>
-      toast.error('Your browser blocked the camera or mic. Allow it in the address bar.'),
+      toast.error('Your browser blocked the camera or mic. Allow it in the address bar.', { id: 'media-blocked' }),
   });
   const mic = source === Track.Source.Microphone;
   const label = mic ? (enabled ? 'Mute' : 'Unmute') : enabled ? 'Camera off' : 'Camera on';

@@ -31,11 +31,11 @@ services:
     volumes:
       - ./neko.yaml:/etc/neko/neko.yaml:ro
       - ./chromium-policies.json:/etc/chromium/policies/managed/policies.json:ro
-    ports:
-      - "127.0.0.1:8080:8080"
-      - "52000:52000/udp"
-      - "52000:52000/tcp"
+    # host networking: WebRTC UDP goes straight to Neko (Docker's UDP port forwarding made
+    # clients fall back to slow TCP). Port 8080 stays closed in the security group; Caddy proxies it.
+    network_mode: host
     environment:
+      NEKO_SERVER_BIND: "0.0.0.0:8080"
       NEKO_SERVER_PATH_PREFIX: /neko
       NEKO_SERVER_PROXY: "true"
       NEKO_DESKTOP_SCREEN: ${NEKO_SCREEN:-1920x1080@30}
@@ -55,7 +55,10 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
+      NEKO_INTERNAL_URL: http://host.docker.internal:8080/neko
       LIVEKIT_URL: wss://${QUARK_HOST}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
