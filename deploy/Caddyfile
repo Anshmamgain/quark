@@ -1,4 +1,4 @@
-{$JOYRIDE_HOST} {
+{$QUARK_HOST}, {$QUARK_ALIAS} {
 	encode gzip
 	handle /rtc* {
 		reverse_proxy 127.0.0.1:7880
@@ -9,7 +9,10 @@
 	handle /neko* {
 		reverse_proxy 127.0.0.1:8080
 	}
-	handle {
+	handle /quark* {
 		reverse_proxy 127.0.0.1:3000
+	}
+	handle {
+		redir * /quark 302
 	}
 }

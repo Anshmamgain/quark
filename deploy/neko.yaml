@@ -1,4 +1,4 @@
-# Neko profiles for Joyride: everyone may drive, and everyone sees the other cursors.
+# Neko profiles for Quark: everyone may drive, and everyone sees the other cursors.
 # Passwords come from the environment (deploy/.env), never from this file.
 member:
   provider: multiuser

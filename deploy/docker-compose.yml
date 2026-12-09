@@ -1,15 +1,16 @@
-# Joyride: one box runs everything.
-#   caddy   -> TLS for $JOYRIDE_HOST, routes /rtc to LiveKit, /neko to the shared browser, the rest to the app
+# Quark: one box runs everything.
+#   caddy   -> TLS for $QUARK_HOST, routes /rtc to LiveKit, /neko to the shared browser, /quark to the app
 #   livekit -> video, audio and chat (self-hosted, open source)
 #   neko    -> the shared Chromium, streamed over WebRTC
-#   app     -> the Joyride web app (Next.js)
+#   app     -> the Quark web app (Next.js)
 services:
   caddy:
     image: caddy:2
     network_mode: host
     restart: unless-stopped
     environment:
-      - JOYRIDE_HOST=${JOYRIDE_HOST}
+      - QUARK_HOST=${QUARK_HOST}
+      - QUARK_ALIAS=${QUARK_ALIAS}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -37,7 +38,7 @@ services:
     environment:
       NEKO_SERVER_PATH_PREFIX: /neko
       NEKO_SERVER_PROXY: "true"
-      NEKO_DESKTOP_SCREEN: ${NEKO_SCREEN:-1600x900@30}
+      NEKO_DESKTOP_SCREEN: ${NEKO_SCREEN:-1920x1080@30}
       NEKO_MEMBER_PROVIDER: multiuser
       NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${NEKO_USER_PASSWORD}
       NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${NEKO_ADMIN_PASSWORD}
@@ -55,11 +56,12 @@ services:
     ports:
       - "127.0.0.1:3000:3000"
     environment:
-      LIVEKIT_URL: wss://${JOYRIDE_HOST}
+      LIVEKIT_URL: wss://${QUARK_HOST}
       LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
       LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
       NEKO_USER_PASSWORD: ${NEKO_USER_PASSWORD}
       NEKO_ADMIN_PASSWORD: ${NEKO_ADMIN_PASSWORD}
+      NEKO_PUBLIC_URL: https://${QUARK_HOST}/neko/
 
 volumes:
   caddy_data:

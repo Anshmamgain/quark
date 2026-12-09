@@ -3,47 +3,49 @@
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { generateRoomId } from '@/lib/client-utils';
+import { QuarkLogo } from '@/lib/QuarkLogo';
 
 export default function Page() {
   const router = useRouter();
-  const [joinLink, setJoinLink] = React.useState('');
+  const [link, setLink] = React.useState('');
 
   const start = () => router.push(`/rooms/${generateRoomId()}`);
   const join = (e: React.FormEvent) => {
     e.preventDefault();
-    const v = joinLink.trim();
+    const v = link.trim();
     if (!v) return;
-    const id = v.includes('/rooms/') ? v.split('/rooms/')[1].split(/[?#]/)[0] : v;
+    const id = v.includes('/rooms/') ? v.split('/rooms/')[1].split(/[?#/]/)[0] : v;
     router.push(`/rooms/${id}`);
   };
 
   return (
-    <main className="jr-home">
-      <div className="jr-home-card">
-        <div className="jr-brand jr-brand-big">
-          <span className="jr-dot" /> Joyride
+    <main className="q-home">
+      <div className="q-field" aria-hidden="true" />
+      <div className="q-home-inner">
+        <div className="q-home-mark">
+          <QuarkLogo size={72} />
+          <span>Quark</span>
         </div>
-        <h1>Stop saying &ldquo;can you see my screen?&rdquo;</h1>
+        <h1>Stop asking &ldquo;can you see my screen?&rdquo;</h1>
         <p>
-          A video call with one shared browser in the middle. You and your client both drive it.
-          Click to take the wheel. No installs, no sign-up, just a link.
+          Talk face to face and drive one shared browser together. Either of you can take the wheel.
+          Send a link. Nobody signs up or installs anything.
         </p>
-        <button className="lk-button jr-cta" onClick={start}>
-          Start a Joyride
-        </button>
-        <form onSubmit={join} className="jr-join">
-          <input
-            value={joinLink}
-            onChange={(e) => setJoinLink(e.target.value)}
-            placeholder="Or paste an invite link"
-            aria-label="Invite link"
-          />
-          <button className="lk-button" type="submit">
-            Join
+        <div className="q-home-actions">
+          <button className="q-cta" onClick={start}>
+            Start a meeting
           </button>
-        </form>
+          <form onSubmit={join} className="q-glass q-join">
+            <input
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
+              placeholder="Paste an invite link"
+              aria-label="Invite link"
+            />
+            <button type="submit">Join</button>
+          </form>
+        </div>
       </div>
-      <footer className="jr-foot">Open source. Self-hosted. Built on LiveKit and Neko.</footer>
     </main>
   );
 }

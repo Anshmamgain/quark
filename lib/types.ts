@@ -27,6 +27,8 @@ export type ConnectionDetails = {
   participantToken: string;
   /** Name shown on this person's cursor in the shared browser. Unique per person. */
   nekoName: string;
+  /** Public URL of the shared browser, e.g. https://quark.anshmamgain.com/neko/ */
+  nekoUrl: string;
   /** Password for the shared browser. Anyone with the room link may drive. */
   nekoPassword: string;
 };

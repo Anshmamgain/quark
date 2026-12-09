@@ -37,7 +37,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 
-# joyride secrets
+# quark secrets
 deploy/.env
 deploy/livekit.yaml
 .env

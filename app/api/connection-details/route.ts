@@ -46,13 +46,18 @@ export async function GET(request: NextRequest) {
       roomName,
     );
 
+    // A backup hostname (e.g. <name>-<ip>.sslip.io) serves the same box; point the media there too.
+    const host = request.headers.get('host') ?? '';
+    const alias = host.endsWith('.sslip.io') ? host : null;
+
     // Return connection details
     const data: ConnectionDetails = {
-      serverUrl: livekitServerUrl,
+      serverUrl: alias ? `wss://${alias}` : livekitServerUrl,
       roomName: roomName,
       participantToken: participantToken,
       participantName: participantName,
       nekoName: participantName,
+      nekoUrl: alias ? `https://${alias}/neko/` : (process.env.NEKO_PUBLIC_URL ?? '/neko/'),
       nekoPassword: process.env.NEKO_USER_PASSWORD ?? '',
     };
     return new NextResponse(JSON.stringify(data), {
