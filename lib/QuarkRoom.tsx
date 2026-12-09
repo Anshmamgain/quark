@@ -669,7 +669,18 @@ function ChatPanel({
           setText('');
         }}
       >
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Message everyone" aria-label="Message" />
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Message everyone"
+          aria-label="Message"
+          name="chat-message"
+          autoComplete="off"
+          autoCorrect="on"
+          enterKeyHint="send"
+          data-1p-ignore=""
+          data-lpignore="true"
+        />
         <button className="q-icon-btn" type="submit" aria-label="Send">
           <SendIcon size={18} />
         </button>

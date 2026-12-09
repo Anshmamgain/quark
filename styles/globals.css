@@ -934,3 +934,76 @@ body[data-lk-theme] {
   visibility: visible;
   transition: transform 460ms var(--spring), opacity 300ms var(--ease), visibility 0s;
 }
+
+/* ---------- Light theme for LiveKit's own controls (fixes the dark name field in Safari) ---------- */
+/* LiveKit's theme sets color-scheme: dark and dark control colours on <body data-lk-theme>.
+   body[data-lk-theme=default] outranks [data-lk-theme=default], so these win whatever the CSS order. */
+body[data-lk-theme='default'] {
+  color-scheme: light;
+  --lk-bg: #ffffff;
+  --lk-bg2: color-mix(in srgb, #0a0a0a 4%, #ffffff);
+  --lk-bg3: color-mix(in srgb, #0a0a0a 7%, #ffffff);
+  --lk-bg4: color-mix(in srgb, #0a0a0a 10%, #ffffff);
+  --lk-bg5: color-mix(in srgb, #0a0a0a 14%, #ffffff);
+  --lk-fg: #0a0a0a;
+  --lk-fg2: #1a1a1a;
+  --lk-fg3: #2a2a2a;
+  --lk-fg4: #555555;
+  --lk-fg5: #777777;
+  --lk-control-bg: var(--lk-bg2);
+  --lk-control-hover-bg: var(--lk-bg3);
+  --lk-control-active-bg: var(--lk-bg4);
+  --lk-border-color: transparent;
+  --lk-accent-bg: #007aff;
+  --lk-accent-fg: #ffffff;
+}
+/* every text field: light fill, ink text, readable placeholder, no dark autofill */
+body[data-lk-theme] input[type='text'],
+body[data-lk-theme] input:not([type]),
+body[data-lk-theme] .lk-form-control {
+  color-scheme: light;
+  color: #0a0a0a;
+  -webkit-text-fill-color: #0a0a0a;
+  caret-color: #007aff;
+}
+body[data-lk-theme] .q-lobby .lk-form-control {
+  background-color: color-mix(in srgb, #0a0a0a 4%, #ffffff);
+  border: 0;
+  outline: none;
+  transition: box-shadow 200ms var(--ease);
+}
+body[data-lk-theme] .q-lobby .lk-form-control:focus {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #007aff;
+}
+body[data-lk-theme] input::placeholder {
+  color: #7a7a7a;
+  -webkit-text-fill-color: #7a7a7a;
+  opacity: 1;
+}
+body[data-lk-theme] input:-webkit-autofill,
+body[data-lk-theme] input:-webkit-autofill:hover,
+body[data-lk-theme] input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px color-mix(in srgb, #0a0a0a 4%, #ffffff) inset;
+  -webkit-text-fill-color: #0a0a0a;
+  transition: background-color 99999s;
+}
+/* Safari's key / contact buttons inside fields */
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-contacts-auto-fill-button,
+input::-webkit-strong-password-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+body[data-lk-theme] .q-lobby .lk-prejoin .lk-video-container {
+  background-color: color-mix(in srgb, #0a0a0a 4%, #ffffff);
+}
+body[data-lk-theme] .q-lobby .lk-prejoin .lk-camera-off-note svg path {
+  fill: color-mix(in srgb, #0a0a0a 16%, #ffffff);
+}
+body[data-lk-theme] .q-lobby .lk-prejoin .lk-camera-off-note {
+  background-color: color-mix(in srgb, #0a0a0a 4%, #ffffff);
+}

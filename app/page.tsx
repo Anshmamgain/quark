@@ -40,6 +40,15 @@ export default function Page() {
               onChange={(e) => setLink(e.target.value)}
               placeholder="Paste an invite link"
               aria-label="Invite link"
+              name="invite-link"
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck={false}
+              inputMode="url"
+              enterKeyHint="go"
+              data-1p-ignore=""
+              data-lpignore="true"
             />
             <button type="submit">Join</button>
           </form>

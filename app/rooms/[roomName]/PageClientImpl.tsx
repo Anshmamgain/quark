@@ -27,9 +27,49 @@ export function PageClientImpl(props: {
   const [choices, setChoices] = React.useState<LocalUserChoices>();
   const [details, setDetails] = React.useState<ConnectionDetails>();
 
+  // LiveKit's PreJoin names its field "username", so Safari offers saved passwords (key icon).
+  // Rename it and switch autofill off; it is a display name, not a credential.
   React.useEffect(() => {
-    if (props.serverUrl) new Room().prepareConnection(props.serverUrl);
-  }, [props.serverUrl]);
+    if (details) return;
+    const want: Record<string, string> = {
+      id: 'display-name',
+      name: 'display-name',
+      autocomplete: 'off',
+      autocapitalize: 'words',
+      autocorrect: 'off',
+      spellcheck: 'false',
+      enterkeyhint: 'go',
+      'aria-label': 'Your name',
+      'data-1p-ignore': '',
+      'data-lpignore': 'true',
+      'data-form-type': 'other',
+    };
+    // only write what differs, so the watcher below never loops
+    const patch = () => {
+      const el = document.querySelector<HTMLInputElement>('.q-lobby input.lk-form-control');
+      if (!el) return null;
+      for (const [k, v] of Object.entries(want)) if (el.getAttribute(k) !== v) el.setAttribute(k, v);
+      const form = el.closest('form');
+      if (form && form.getAttribute('autocomplete') !== 'off') form.setAttribute('autocomplete', 'off');
+      return el;
+    };
+    // React re-renders the field and puts name="username" back, so keep watching it
+    const mo = new MutationObserver(() => patch());
+    const el = patch();
+    if (el) mo.observe(el, { attributes: true, attributeFilter: ['name', 'id', 'autocomplete'] });
+    const tree = new MutationObserver(() => {
+      const e = patch();
+      if (e) {
+        tree.disconnect();
+        mo.observe(e, { attributes: true, attributeFilter: ['name', 'id', 'autocomplete'] });
+      }
+    });
+    if (!el) tree.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mo.disconnect();
+      tree.disconnect();
+    };
+  }, [details]);
 
   const onSubmit = React.useCallback(
     async (values: LocalUserChoices) => {
